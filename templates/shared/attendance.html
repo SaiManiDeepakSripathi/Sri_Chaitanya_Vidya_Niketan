@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for(current_user.role + '.dashboard') }}" class="btn btn-link ps-0"><i class="bi bi-arrow-left"></i> Dashboard</a>
+<h1 class="h3">Attendance: {{ student.user.full_name }}</h1>
+<p class="lead">{{ percent ~ '% attended (late counts as attended)' if percent is not none else 'No attendance recorded yet.' }}</p>
+<div class="card table-responsive"><table class="table mb-0"><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.date.strftime('%a, %d %b %Y') }}</td>
+  <td><span class="badge text-bg-{{ {'Present': 'success', 'Late': 'warning', 'Absent': 'danger'}[r.status] }}">{{ r.status }}</span></td></tr>
+{% else %}<tr><td colspan="2">No records.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

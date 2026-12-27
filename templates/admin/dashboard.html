@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Admin dashboard</h1>
+<div class="row g-3 mb-4">
+  {% for label, value, icon, endpoint in stats %}
+    <div class="col-6 col-lg-2"><a class="card hover-card stat p-3 text-decoration-none" href="{{ url_for(endpoint) }}">
+      <i class="bi bi-{{ icon }} fs-3"></i><span class="stat-value">{{ value }}</span><span>{{ label }}</span></a></div>
+  {% endfor %}
+</div>
+{% if pending %}<div class="alert alert-warning">{{ pending }} parent account(s) awaiting approval or inactive. <a href="{{ url_for('admin.parents') }}">Review</a></div>{% endif %}
+{% if without_teacher %}<div class="alert alert-info">No class teacher yet: {% for s in without_teacher %}<a href="{{ url_for('admin.section_edit', item_id=s.id) }}">{{ s.label }}</a>{{ ', ' if not loop.last }}{% endfor %}</div>{% endif %}
+<div class="row g-3">
+  {% for label, icon, endpoint in [
+      ('Students', 'people', 'admin.students'), ('Teachers', 'person-badge', 'admin.teachers'), ('Parents', 'house-heart', 'admin.parents'),
+      ('Classes', 'building', 'admin.class_list'), ('Sections & class teachers', 'grid', 'admin.section_list'), ('Subjects', 'book', 'admin.subjects'),
+      ('Marks allocation', 'person-check', 'admin.allocations'), ('Attendance & marks', 'calendar-check', 'admin.section_list'),
+      ('Examinations', 'journal-check', 'admin.exams'), ('Timetable', 'clock', 'admin.timetable'), ('Announcements', 'megaphone', 'admin.announcements'),
+      ('Admissions', 'envelope-paper', 'admin.admissions'), ('Messages', 'chat-dots', 'admin.messages'), ('Website content', 'pencil-square', 'admin.website'),
+      ('Photo gallery', 'images', 'admin.gallery')] %}
+    <div class="col-6 col-md-4 col-lg-3"><a class="card hover-card p-3 text-decoration-none h-100" href="{{ url_for(endpoint) }}">
+      <i class="bi bi-{{ icon }} fs-3"></i><span>{{ label }}</span></a></div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "macros.html" import announcement_cards %}
+{% block content %}
+<h1 class="section-title">News, events and achievements</h1>
+<form class="input-group mb-4 search"><input class="form-control" name="q" value="{{ q }}" placeholder="Search"><button class="btn btn-primary">Search</button></form>
+{{ announcement_cards(items, 'No matching items.') }}
+{% endblock %}

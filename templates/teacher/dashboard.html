@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import announcement_cards %}
+{% block content %}
+<h1 class="h3">Welcome, {{ current_user.full_name }}</h1>
+<a class="btn btn-outline-primary me-2 mb-3" href="{{ url_for('teacher.timetable') }}"><i class="bi bi-clock"></i> My timetable</a>
+<a class="btn btn-outline-primary mb-3" href="{{ url_for('teacher.announcements') }}"><i class="bi bi-megaphone"></i> Announcements</a>
+<h2 class="h5">My classes</h2>
+<div class="row g-3 mb-4">
+  {% for c in cards %}
+    <div class="col-md-4"><div class="card hover-card h-100 p-3">
+      <h5>{{ c.section.label }}</h5>
+      {% if c.class_teacher %}<span class="badge text-bg-success align-self-start">Class teacher</span>{% endif %}
+      <p class="small text-muted">{{ c.subjects|join(', ') or 'No subject allocation' }}</p>
+      <div class="d-flex flex-wrap gap-2 mt-auto">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('teacher.students', section_id=c.section.id) }}">Students</a>
+        {% if c.class_teacher %}<a class="btn btn-sm btn-primary" href="{{ url_for('academics.attendance', section_id=c.section.id) }}">Attendance</a>{% endif %}
+        <a class="btn btn-sm btn-primary" href="{{ url_for('academics.marks', section_id=c.section.id) }}">Marks</a>
+      </div>
+    </div></div>
+  {% else %}<p class="text-muted">The admin has not allocated any class to you yet.</p>{% endfor %}
+</div>
+<h2 class="h5">Latest announcements</h2>{{ announcement_cards(announcements) }}
+{% endblock %}

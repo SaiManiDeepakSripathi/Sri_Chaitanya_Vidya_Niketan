@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for(current_user.role + '.dashboard') }}" class="btn btn-link ps-0"><i class="bi bi-arrow-left"></i> Dashboard</a>
+<h1 class="h3">Results and progress: {{ student.user.full_name }}</h1>
+{% if groups %}<div class="card p-3 mb-3"><h2 class="h5">Academic progress</h2>
+  {% for g in groups %}<div class="small">{{ g.exam.name }}: {{ g.percent }}%</div>
+  <div class="progress mb-2"><div class="progress-bar" style="width: {{ g.percent }}%"></div></div>{% endfor %}
+</div>{% endif %}
+{% for g in groups %}
+  <div class="card table-responsive mb-3"><table class="table mb-0">
+    <caption class="caption-top px-2"><strong>{{ g.exam.name }}</strong> ({{ g.exam.exam_date.strftime('%d %b %Y') }})</caption>
+    <thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
+    {% for r in g.results %}<tr><td>{{ r.subject.name }}</td><td>{{ r.marks }} / {{ g.exam.max_marks }}</td><td>{{ grade(r.marks * 100 / g.exam.max_marks) }}</td></tr>{% endfor %}
+    <tr class="table-light"><th>Total</th><th>{{ g.total }} / {{ g.maximum }} ({{ g.percent }}%)</th><th>{{ g.grade }}</th></tr>
+  </tbody></table></div>
+{% else %}<p class="text-muted">No results have been published yet.</p>{% endfor %}
+{% endblock %}

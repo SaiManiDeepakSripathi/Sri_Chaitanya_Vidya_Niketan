@@ -1,0 +1,30 @@
+:root { --navy: #0b3d75; --blue: #1565c0; --grey: #f3f5f8; }
+body { background: var(--grey); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #243044; }
+html { scroll-behavior: smooth; }
+h1, h2, h3 { font-weight: 700; }
+.site-nav { background: var(--navy); }
+.brand-name { font-weight: 700; white-space: normal; font-size: 1.05rem; }
+.navbar-brand { max-width: 80%; }
+.logo { height: 42px; width: 42px; object-fit: contain; background: #fff; border-radius: 8px; }
+.hero { background: linear-gradient(135deg, var(--navy), var(--blue) 70%, #42a5f5); color: #fff; padding: 5rem 0; }
+.hero .container { animation: fade-up .7s ease; }
+.hero h1, .site-footer h5, .site-footer h6 { color: #fff; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.section-title { color: var(--navy); margin-bottom: 1rem; }
+.card { border: 0; border-radius: 14px; box-shadow: 0 4px 16px rgba(20, 40, 80, .08); }
+.hover-card { transition: transform .2s, box-shadow .2s; }
+.hover-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(20, 40, 80, .16); }
+.principal { border-left: 5px solid var(--blue); }
+.btn { border-radius: 8px; }
+.btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--navy); --bs-btn-hover-border-color: var(--navy); }
+.cta { background: var(--blue); color: #fff; border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; }
+.gallery-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px 14px 0 0; }
+.stat { text-align: center; }
+.stat-value { display: block; font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+.pre-line { white-space: pre-line; }
+.search { max-width: 480px; }
+.marks-input { max-width: 140px; }
+.site-footer { background: var(--navy); color: #dbe6f5; }
+.site-footer a { color: #fff; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

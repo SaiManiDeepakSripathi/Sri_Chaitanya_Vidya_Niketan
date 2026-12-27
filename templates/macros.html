@@ -1,0 +1,44 @@
+{% macro render_form(form, action='') %}
+<form method="post" {% if action %}action="{{ action }}"{% endif %} enctype="multipart/form-data" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="row g-3">
+    {% for field in form if field.type not in ('CSRFTokenField', 'HiddenField', 'SubmitField') %}
+      {% if field.type == 'BooleanField' %}
+        <div class="col-12 form-check ms-2">{{ field(class_='form-check-input') }} {{ field.label(class_='form-check-label') }}</div>
+      {% else %}
+        <div class="{{ 'col-12' if field.type == 'TextAreaField' else 'col-md-6' }}">
+          {{ field.label(class_='form-label') }}
+          {% set css = ('form-select' if field.type == 'SelectField' else 'form-control') + (' is-invalid' if field.errors else '') %}
+          {% if field.type == 'TextAreaField' %}{{ field(class_=css, rows=4) }}{% else %}{{ field(class_=css) }}{% endif %}
+          {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <div class="col-12">{% for field in form if field.type == 'SubmitField' %}{{ field(class_='btn btn-primary') }}{% endfor %}</div>
+  </div>
+</form>
+{% endmacro %}
+
+{% macro announcement_cards(items, empty='Nothing to show yet.') %}
+<div class="row g-3">
+  {% for a in items %}
+    <div class="col-md-4"><div class="card h-100 hover-card"><div class="card-body">
+      <span class="badge text-bg-primary mb-2">{{ {'news': 'Announcement', 'event': 'Event', 'achievement': 'Achievement'}[a.kind] }}</span>
+      <h5>{{ a.title }}</h5>
+      {% if a.event_date %}<p class="small text-muted mb-1"><i class="bi bi-calendar-event"></i> {{ a.event_date.strftime('%d %b %Y') }}</p>{% endif %}
+      <p class="mb-0 pre-line">{{ a.body }}</p>
+    </div></div></div>
+  {% else %}<p class="text-muted">{{ empty }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro photo_grid(photos) %}
+<div class="row g-3">
+  {% for p in photos %}
+    <div class="col-6 col-md-4"><figure class="card hover-card mb-0">
+      <img src="{{ url_for('static', filename='images/uploads/' + p.filename) }}" alt="{{ p.caption }}" class="gallery-img">
+      <figcaption class="p-2 small">{{ p.caption }}</figcaption>
+    </figure></div>
+  {% else %}<p class="text-muted">Photos will appear here soon.</p>{% endfor %}
+</div>
+{% endmacro %}

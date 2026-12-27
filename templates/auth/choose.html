@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="section-title text-center">Choose your login</h1>
+<div class="row g-3 justify-content-center">
+  {% set icons = {'admin': 'shield-lock', 'teacher': 'person-badge', 'student': 'backpack', 'parent': 'house-heart'} %}
+  {% for role in roles %}
+    <div class="col-6 col-md-3"><a class="card hover-card text-center p-4 text-decoration-none" href="{{ url_for('auth.login', role=role) }}">
+      <i class="bi bi-{{ icons[role] }} display-5"></i><h5 class="mt-2">{{ role.title() }}</h5></a></div>
+  {% endfor %}
+</div>
+<p class="text-center mt-4">Parent without an account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+{% endblock %}

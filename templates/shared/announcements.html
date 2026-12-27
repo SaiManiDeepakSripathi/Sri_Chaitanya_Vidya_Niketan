@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import announcement_cards %}
+{% block content %}
+<a href="{{ url_for(current_user.role + '.dashboard') }}" class="btn btn-link ps-0"><i class="bi bi-arrow-left"></i> Dashboard</a>
+<h1 class="h3">Announcements</h1>{{ announcement_cards(items) }}
+{% endblock %}

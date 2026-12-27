@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+instance/*
+!instance/.gitkeep
+static/images/uploads/*
+!static/images/uploads/.gitkeep

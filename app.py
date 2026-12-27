@@ -110,8 +110,10 @@ def create_app(config=Config):
 
     return app
 
+# Create Flask application instance for Vercel
+app = create_app()
 
 if __name__ == "__main__":
-    application = create_app()
-    create_default_admin(application)
-    application.run(debug=False)
+    create_default_admin(app)
+    app.run(debug=False)
+

@@ -3,5 +3,7 @@ Flask-Login
 Flask-WTF
 Flask-SQLAlchemy
 SQLAlchemy
+psycopg2-binary
 click
 gunicorn
+pytest
